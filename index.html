@@ -938,6 +938,24 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
 .topband .btn#openSettings.nokey { animation: keyGlow 1.6s ease-in-out 3; }
 @keyframes keyGlow { 50% { box-shadow: 0 0 0 6px rgba(255,214,90,.45), 0 6px 16px -8px rgba(0,0,0,.55); } }
 @media (prefers-reduced-motion: reduce) { .topband .btn#openSettings.nokey { animation: none; } }
+
+/* 版本說明：可收合 */
+.vs-mini { display: none; max-width: 1280px; margin: 0 auto; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); font-size: 15px; }
+.verstrip.collapsed .verstrip-in { display: none; }
+.verstrip.collapsed .vs-mini { display: flex; }
+.verstrip.collapsed { padding-block: 12px 0; }
+.vs-mini .vm-cur { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+.vs-mini .vm-cur.key, .vs-mini .vm-cur.key svg { color: var(--yellow-ink); }
+:root[data-theme="dark"] .vs-mini .vm-cur.key, :root[data-theme="dark"] .vs-mini .vm-cur.key svg { color: var(--yellow); }
+.vs-mini .vm-cur.cl, .vs-mini .vm-cur.cl svg { color: var(--mark); }
+.vs-mini .vm-alt { color: var(--ink-soft); font-size: 14px; }
+.vs-mini .vm-alt a { color: var(--mark); font-weight: 700; }
+.vs-mini .vm-sp { flex: 1; }
+.vs-toggle:not(#_) { --tn: var(--ink-soft); --tn-soft: var(--paper); --tn-line: var(--line); --tn-tag: var(--field); --tn-solid: var(--mark); color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); font-size: 14px; padding: 6px 12px; }
+.verstrip-in { position: relative; }
+.vs-collapse { position: absolute; right: 0; bottom: -40px; }
+.verstrip.has-toggle { padding-bottom: 46px; }
+.verstrip.collapsed.has-toggle { padding-bottom: 0; }
 </style>
 </head>
 <body>
@@ -956,7 +974,13 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
     <p style="flex-basis:100%">上傳數學題目，找出誘答陷阱、分析錯題原因、產出教學建議與教案（優履工作室研發）</p>
   </header>
 </div>
-<div class="verstrip" role="region" aria-label="版本選擇">
+<div class="verstrip has-toggle" role="region" aria-label="版本選擇">
+  <div class="vs-mini" id="vsMini">
+    <span class="vm-cur key"><i class="fa-solid fa-key"></i> 金鑰版</span><span id="vmKey"></span>
+    <span class="vm-alt">也可改用 <a href="https://claude.ai/artifact/TPhniT7wNiLfpGERFfE23f" target="_blank" rel="noopener noreferrer">Claude 免金鑰版</a></span>
+    <span class="vm-sp"></span>
+    <button type="button" class="btn small vs-toggle" data-strip="open"><i class="fa-solid fa-chevron-down"></i> 顯示說明</button>
+  </div>
   <div class="verstrip-in">
     <div class="vs-label">版本選擇</div>
     <div class="vcard key cur">
@@ -981,6 +1005,7 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
       </ol>
       <span class="ks-note">之後都在自己的副本裡使用。</span>
     </div>
+    <button type="button" class="btn small vs-toggle vs-collapse" data-strip="close"><i class="fa-solid fa-chevron-up"></i> 收合</button>
   </div>
 </div>
 <div class="wrap">
@@ -1745,6 +1770,7 @@ const activeModel = () => (cfg.custom[cfg.provider] || cfg.model[cfg.provider]).
 const activeKey = () => (cfg.key[cfg.provider] || "").trim();
 function modelLabel(prov, id) { return PROVIDERS[prov].models.find((m) => m.id === id)?.name || id; }
 function showModel() {
+  if (typeof syncStrip === "function") setTimeout(syncStrip, 0);
   document.getElementById("openSettings")?.classList.toggle("nokey", !activeKey());
   $("modelName").textContent = modelLabel(cfg.provider, activeModel());
   $("modelDesc").innerHTML = `${PROVIDERS[cfg.provider].name}　` + (activeKey() ? '<span class="chip ok">✓ 已設定金鑰</span>' : '<span class="chip no">尚未設定金鑰</span>');
@@ -2724,6 +2750,24 @@ $("openShare").onclick = () => $("shareDlg").showModal();
 $("shareClose").onclick = () => $("shareDlg").close();
 $("shareDlg").addEventListener("click", (e) => { if (e.target === $("shareDlg")) $("shareDlg").close(); });
 $("shareCopy").onclick = (e) => copyText(SHARE_URL, e.currentTarget, "網址");
+
+// ---------- 版本說明收合 ----------
+function setStrip(collapsed, remember) {
+  const v = document.querySelector(".verstrip"); if (!v) return;
+  v.classList.toggle("collapsed", collapsed);
+  if (remember) { try { localStorage.setItem("ea_strip", collapsed ? "1" : "0"); } catch (e) {} }
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-strip=open]")) setStrip(false, true);
+  if (e.target.closest("[data-strip=close]")) { setStrip(true, true); }
+});
+const stripPref = () => { try { return localStorage.getItem("ea_strip"); } catch (e) { return null; } };
+function syncStrip() {
+  const has = !!activeKey(); const k = document.getElementById("vmKey");
+  if (k) k.innerHTML = has ? '<span class="chip ok">✓ 已設定金鑰</span>' : '<span class="chip no">尚未設定金鑰</span>';
+  const pref = stripPref(); setStrip(pref === null ? has : pref === "1", false);
+}
+syncStrip();
 // ---------- 啟動 ----------
 render();
 </script>
