@@ -901,6 +901,25 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
 .rc-tx small.mail { white-space: nowrap; overflow-wrap: normal; font-size: 13px; }
 .res-card.rc-orange { gap: 10px; padding-inline: 14px; }
 @media (min-width: 1101px) { #copyMail .cm-t { display: none; } #copyMail { padding: 8px 10px; } }
+
+/* 左側輸入區：自己捲動，「開始分析」固定在底部 */
+@media (min-width: 861px) {
+  aside.input { --z: 1; top: 12px; max-height: calc((100vh - 24px) / var(--z)); overflow-y: auto; padding-bottom: 0; gap: 14px; scrollbar-width: thin; }
+  #analyzeBtn { position: sticky; bottom: 0; z-index: 3; margin-top: 2px; box-shadow: 0 -14px 18px -6px var(--paper), 0 10px 22px -10px rgba(40,60,170,.55); }
+  aside.input > #status { margin-bottom: 0; }
+  aside.input::after { content: ""; display: block; flex: none; height: 14px; }
+  /* 上傳框緊湊一點 */
+  .drop { padding: 12px 12px 14px; }
+  .drop .drop-ic { font-size: 24px; margin: 0 auto 4px; }
+  .drop strong { font-size: 16px; }
+  .pastebox { margin-top: 10px; }
+  .drop-actions { margin-top: 8px; }
+  textarea#note { min-height: 56px; }
+}
+@media (min-width: 1600px) { aside.input { --z: 1.12; } }
+@media (min-width: 1900px) { aside.input { --z: 1.25; } }
+@media (min-width: 2250px) { aside.input { --z: 1.4; } }
+@media (min-width: 2700px) { aside.input { --z: 1.6; } }
 </style>
 </head>
 <body>
