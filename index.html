@@ -920,6 +920,24 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
 @media (min-width: 1900px) { aside.input { --z: 1.25; } }
 @media (min-width: 2250px) { aside.input { --z: 1.4; } }
 @media (min-width: 2700px) { aside.input { --z: 1.6; } }
+.keysteps { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.keysteps li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ks-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #b98a00; color: #fff; font-weight: 900; font-size: 14px; }
+.vcard a.btn.ks-btn { text-decoration: none; white-space: nowrap; background: #ffffff; color: var(--yellow-ink); border: 1.5px solid #e0b52e; font-weight: 800; }
+.vcard a.btn.ks-btn svg, .vcard a.btn.ks-btn i { color: var(--yellow-ink); }
+.vcard a.btn.ks-btn:hover { background: #fff3c4; }
+:root[data-theme="dark"] .vcard a.btn.ks-btn { background: var(--paper); color: var(--yellow); }
+:root[data-theme="dark"] .vcard a.btn.ks-btn svg, :root[data-theme="dark"] .vcard a.btn.ks-btn i { color: var(--yellow); }
+.ks-note { font-size: 14px; color: var(--ink-soft); }
+.keysteps.cl .ks-n { background: var(--mark); }
+:root[data-theme="dark"] .keysteps.cl .ks-n { background: #3d51c7; }
+/* 右上「API 金鑰／型號」：與金鑰版卡片同色 */
+.topband .btn#openSettings, .topband .btn#openSettings:not(#_) { background: #ffd65a; color: #3d2c00; border: 1.5px solid #ffe7a1; font-weight: 800; box-shadow: 0 6px 16px -8px rgba(0,0,0,.55); }
+.topband .btn#openSettings svg, .topband .btn#openSettings i { color: #3d2c00; }
+.topband .btn#openSettings:hover { background: #ffe58f; color: #3d2c00; }
+.topband .btn#openSettings.nokey { animation: keyGlow 1.6s ease-in-out 3; }
+@keyframes keyGlow { 50% { box-shadow: 0 0 0 6px rgba(255,214,90,.45), 0 6px 16px -8px rgba(0,0,0,.55); } }
+@media (prefers-reduced-motion: reduce) { .topband .btn#openSettings.nokey { animation: none; } }
 </style>
 </head>
 <body>
@@ -944,14 +962,24 @@ dialog#shareDlg::backdrop { background: rgba(20,28,70,.5); }
     <div class="vcard key cur">
       <span class="vtag">你正在用</span>
       <b><i class="fa-solid fa-key"></i> 金鑰版</b>
-      <span>手機、電腦都能用，不需要 Claude 帳號。只要一把免費的 Gemini 金鑰：到 <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Google AI Studio 申請 <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>，再按右上「API 金鑰／型號」貼上，只要設定一次。</span>
+      <span>手機、電腦都能用，不需要 Claude 帳號，只要一把免費的 Gemini 金鑰：</span>
+      <ol class="keysteps">
+        <li><span class="ks-n">1</span><a class="btn small ks-btn" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-key"></i> 到 Google AI Studio 申請金鑰 <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a></li>
+        <li><span class="ks-n">2</span><span>按右上角「<b>API 金鑰／型號</b>」貼上</span></li>
+      </ol>
+      <span class="ks-note">只要設定一次，之後打開就能直接用。</span>
     </div>
     <div class="vcard claude">
       <div class="vc-head">
         <b><i class="fa-solid fa-star"></i> Claude 免金鑰版</b>
         <a class="btn small vc-go" href="https://claude.ai/artifact/TPhniT7wNiLfpGERFfE23f" target="_blank" rel="noopener noreferrer" title="在新分頁開啟 Claude 免金鑰版">改用我 <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <span>有 Claude 帳號（免費也可以）就不用金鑰。打開後點最上方標題「試題分析小幫手 ⌄」，選「<b>複製此成品</b>」建立自己的副本，就能使用。</span>
+      <span>有 Claude 帳號（免費也可以）就不用金鑰：</span>
+      <ol class="keysteps cl">
+        <li><span class="ks-n">1</span><span>確認右上角<b>已登入</b></span></li>
+        <li><span class="ks-n">2</span><span>按左上角標題旁的 <b>⌄</b>，選「<b>複製此成品</b>」</span></li>
+      </ol>
+      <span class="ks-note">之後都在自己的副本裡使用。</span>
     </div>
   </div>
 </div>
@@ -1717,6 +1745,7 @@ const activeModel = () => (cfg.custom[cfg.provider] || cfg.model[cfg.provider]).
 const activeKey = () => (cfg.key[cfg.provider] || "").trim();
 function modelLabel(prov, id) { return PROVIDERS[prov].models.find((m) => m.id === id)?.name || id; }
 function showModel() {
+  document.getElementById("openSettings")?.classList.toggle("nokey", !activeKey());
   $("modelName").textContent = modelLabel(cfg.provider, activeModel());
   $("modelDesc").innerHTML = `${PROVIDERS[cfg.provider].name}　` + (activeKey() ? '<span class="chip ok">✓ 已設定金鑰</span>' : '<span class="chip no">尚未設定金鑰</span>');
 }
