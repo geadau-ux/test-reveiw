@@ -491,6 +491,46 @@ ol.steps li::marker, ul.curr b { color: var(--mark); }
 .toolbar { border-top: 1px solid var(--line); }
 .empty .big, .thinking i { color: var(--mark); }
 .thinking i { background: var(--mark); box-shadow: none; }
+.more-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--line); }
+.more-row .hint { font-size: 14px; }
+.btn.more-btn:not(#_) { background: var(--paper); color: var(--mark); border: 1.5px solid var(--mark-line); font-weight: 700; }
+.btn.more-btn:not(#_):hover:not(:disabled) { background: var(--mark-soft); }
+.btn.more-btn:disabled { opacity: .55; cursor: not-allowed; }
+.blk.tone-blue .more-btn:not(#_)   { color: var(--blue);   border-color: var(--blue-line); }
+.blk.tone-green .more-btn:not(#_)  { color: var(--green);  border-color: var(--green-line); }
+.blk.tone-orange .more-btn:not(#_) { color: var(--orange); border-color: var(--orange-line); }
+.blk.tone-purple .more-btn:not(#_) { color: var(--purple); border-color: var(--purple-line); }
+.blk.tone-yellow .more-btn:not(#_) { color: var(--yellow-ink); border-color: var(--yellow-line); }
+.more-list { display: grid; gap: 12px; margin-top: 14px; }
+.more-item { background: var(--paper); border: 1.5px solid var(--line); border-left: 5px solid var(--mark); border-radius: 14px; padding: 12px 16px; }
+.blk.tone-blue .more-item   { border-left-color: var(--blue); }
+.blk.tone-green .more-item  { border-left-color: var(--green); }
+.blk.tone-orange .more-item { border-left-color: var(--orange); }
+.blk.tone-purple .more-item { border-left-color: var(--purple); }
+.blk.tone-yellow .more-item { border-left-color: var(--yellow-ink); }
+.more-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.more-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--ink-soft); letter-spacing: .04em; }
+.more-item .md { font-size: 16px; }
+.more-item .md > :first-child { margin-top: 0; }
+.more-item .md > :last-child { margin-bottom: 0; }
+.more-item .prog { margin: 4px 0 10px; }
+.icon-btn.more-del:not(#_) { width: 34px; height: 34px; color: var(--ink-soft); }
+.icon-btn.more-del:not(#_):hover { color: var(--red); border-color: var(--red); }
+#zoomBody .more-del, #zoomBody .more-live-tools, #zoomBody .prog { display: none; }
+.panel .prog { position: sticky; top: 8px; z-index: 4; box-shadow: 0 8px 20px -12px rgba(40,60,170,.45); }
+.prog { background: var(--mark-soft); border: 1.5px solid var(--mark-line); border-radius: 14px; padding: 12px 16px; margin: 4px 0 12px; max-width: 640px; }
+.prog-main { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--ink); }
+@media (max-width: 560px) { .prog { padding: 10px 12px; } .prog-main { font-size: 15.5px; gap: 8px; } .prog-main b { font-size: 18px; } .prog-sub, .prog-note { margin-left: 18px; font-size: 13.5px; } }
+.prog-main b { color: var(--mark); font-size: 20px; font-variant-numeric: tabular-nums; }
+.prog-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex: none; animation: pulse 1s ease-in-out infinite; }
+.prog-total { font-size: 14px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prog-sub { margin: 4px 0 0 20px; font-size: 14.5px; color: var(--ink-soft); }
+.prog.warn { background: var(--orange-soft); border-color: var(--orange-line); }
+.prog.warn .prog-dot { background: var(--orange); }
+.prog.warn .prog-sub { color: var(--orange); font-weight: 700; }
+.prog-note { margin: 8px 0 0 20px; font-size: 14.5px; font-weight: 700; color: var(--purple); }
+.btn-prog { margin-left: 10px; font-size: .82em; font-weight: 600; letter-spacing: 0; opacity: .92; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .prog-dot { animation: none; } }
 .md strong { background: none; color: var(--ink); }
 .md h2 { border-bottom: 2px solid var(--green-line); }
 .md th { background: var(--mark-soft); }
@@ -628,6 +668,8 @@ details.more > summary::-webkit-details-marker { display: none; }
 .tab .tab-s.ok { color: var(--green); border-color: var(--green-line); }
 .tab .tab-s.run { color: var(--t-ink); }
 .tab .tab-s.ex { color: var(--orange); border-color: var(--orange-line); }
+.tab .tab-u { font-size: 13px; font-weight: 700; color: var(--t-ink); opacity: .82; white-space: nowrap; letter-spacing: .02em; }
+.tab[aria-selected="true"] .tab-u { color: #ffffff; opacity: .95; }
 .tab[data-k="analysis"] { --t-bg: var(--mark-soft); --t-line: var(--mark-line); --t-ink: var(--mark); --t-solid: #2c3fae; }
 .tab[data-k="similar"]  { --t-bg: var(--blue-soft);   --t-line: var(--blue-line);   --t-ink: var(--blue);   --t-solid: var(--blue-solid); }
 .tab[data-k="remedial"] { --t-bg: var(--green-soft);  --t-line: var(--green-line);  --t-ink: var(--green);  --t-solid: var(--green-solid); }
@@ -1788,7 +1830,12 @@ for (const k of Object.keys(PROVIDERS)) {
 }
 const activeModel = () => (cfg.custom[cfg.provider] || cfg.model[cfg.provider]).trim();
 const activeKey = () => (cfg.key[cfg.provider] || "").trim();
-function modelLabel(prov, id) { return PROVIDERS[prov].models.find((m) => m.id === id)?.name || id; }
+function modelLabel(prov, id) {
+  const hit = PROVIDERS[prov]?.models.find((m) => m.id === id)?.name; if (hit) return hit;
+  // 清單外的型號（例如自動切換用的備用型號）：gemini-3.5-flash-lite → Gemini 3.5 Flash-Lite
+  const m = /^gemini-([\d.]+)-(.+)$/.exec(id || "");
+  return m ? `Gemini ${m[1]} ` + m[2].split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ").replace("Flash Lite", "Flash-Lite") : id;
+}
 function showModel() {
   if (typeof syncStrip === "function") setTimeout(syncStrip, 0);
   document.getElementById("openSettings")?.classList.toggle("nokey", !activeKey());
@@ -1852,10 +1899,11 @@ $("saveSettings").onclick = () => {
 showModel();
 
 // ---------- 呼叫 API（瀏覽器直接連線） ----------
-async function readSSE(res, onEvent) {
+async function readSSE(res, onEvent, onChunk) {
   const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
   for (;;) {
     const { value, done } = await reader.read(); if (done) break;
+    onChunk?.();
     buf += dec.decode(value, { stream: true });
     const lines = buf.split(/\r?\n/); buf = lines.pop();
     for (const line of lines) {
@@ -1864,6 +1912,21 @@ async function readSSE(res, onEvent) {
       try { onEvent(JSON.parse(d)); } catch (e) { if (e.isApi) throw e; }
     }
   }
+}
+// 串流看門狗：45 秒內沒開始回應、或寫到一半停住超過 40 秒，就中止這次連線（只要一直有收到內容就會等它寫完）
+const FIRST_MS = 45000, STALL_MS = 40000;
+async function watched(signal, run) {
+  const ac = new AbortController();
+  const fwd = () => ac.abort(); if (signal?.aborted) ac.abort(); signal?.addEventListener("abort", fwd, { once: true });
+  const w = { why: null, got: false, t0: Date.now(), last: Date.now() };
+  const tick = setInterval(() => {
+    const now = Date.now();
+    if (!w.got && now - w.t0 > FIRST_MS) { w.why = "noStart"; ac.abort(); }
+    else if (w.got && now - w.last > STALL_MS) { w.why = "stall"; ac.abort(); }
+  }, 1000);
+  try { return { value: await run(ac.signal, () => { w.got = true; w.last = Date.now(); }) }; }
+  catch (e) { if (w.why && !signal?.aborted) return { timeout: w.why }; throw e; }
+  finally { clearInterval(tick); signal?.removeEventListener("abort", fwd); }
 }
 function httpError(status, msg, prov) {
   const map = {
@@ -1895,10 +1958,16 @@ function netError(prov) {
 }
 // Gemini 忙碌時依序改用的備用型號（皆為 Google 官方現行型號）
 const GEMINI_BACKUPS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"];
-async function callLLM({ provider = cfg.provider, key = activeKey(), model = activeModel(), prompt, image, json, onText, onStatus = (m) => setStatus(m), signal, maxTokens = 8000, temperature, noFallback }) {
+async function callLLM({ provider = cfg.provider, key = activeKey(), model = activeModel(), prompt, image, json, onText, onStatus = (m) => setStatus(m), signal, maxTokens = 8000, temperature, noFallback, prog, progBase = 0 }) {
   if (!key) { const e = new Error("尚未設定 API 金鑰"); e.noKey = true; throw e; }
   let text = "", truncated = false, finish = "";
-  const emit = (d) => { if (!d) return; text += d; onText?.(text); };
+  const P = prog || {};
+  P.prov = provider; P.chars = progBase; P.canSwitch = provider === "gemini" && !noFallback;
+  const begin = (m) => { P.model = m; P.phase = "connect"; P.t0 = P.last = Date.now(); };
+  const alive = () => { P.last = Date.now(); if (P.phase === "connect") P.phase = "think"; };
+  const emit = (d) => { if (!d) return; text += d; P.phase = "write"; P.chars = progBase + text.length; onText?.(text); };
+  const say = (m) => { P.note = m; onStatus?.(m); };
+  const wait = (ms) => new Promise((ok, no) => { const t = setTimeout(ok, ms); signal?.addEventListener("abort", () => { clearTimeout(t); no(new DOMException("aborted", "AbortError")); }, { once: true }); });
   if (provider === "gemini") {
     const parts = [];
     if (image?.url) { const e = new Error("這張網址圖片只能用 Claude 讀取。請到「API 金鑰／型號」改用 Claude，或把圖片存到電腦再上傳。"); throw e; }
@@ -1907,41 +1976,73 @@ async function callLLM({ provider = cfg.provider, key = activeKey(), model = act
     const body = { contents: [{ role: "user", parts }], generationConfig: { temperature: temperature ?? 0.4 } };
     if (json) body.generationConfig.responseMimeType = "application/json";
     const base = (m) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse`;
-    const go = async (m) => {
+    const go = async (m, sig) => {
       try {
-        return await fetch(base(m), { method: "POST", signal, headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body) });
+        return await fetch(base(m), { method: "POST", signal: sig, headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body) });
       } catch (err) {
         if (err?.name === "AbortError") throw err;
         // 備用連線：不帶自訂標頭（避開被擋的預檢請求），金鑰改放在網址參數
-        try { return await fetch(base(m) + "&key=" + encodeURIComponent(key), { method: "POST", signal, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }); }
+        try { return await fetch(base(m) + "&key=" + encodeURIComponent(key), { method: "POST", signal: sig, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) }); }
         catch (err2) { if (err2?.name === "AbortError") throw err2; throw netError("gemini"); }
       }
     };
-    // 型號忙碌（503/500/504）或額度暫滿（429）：先等一下重試，再依序改用備用型號
-    const BUSY = [429, 500, 503, 504];
-    const wait = (ms) => new Promise((ok, no) => { const t = setTimeout(ok, ms); signal?.addEventListener("abort", () => { clearTimeout(t); no(new DOMException("aborted", "AbortError")); }, { once: true }); });
-    let used = model, res = await go(model);
-    if (!res.ok && BUSY.includes(res.status)) { onStatus?.(`${modelLabel("gemini", model)} 目前忙碌，2 秒後自動重試…`); await wait(2000); res = await go(model); if (res.ok) onStatus?.(""); }
-    if (!res.ok && !noFallback && (BUSY.includes(res.status) || res.status === 404)) {
-      for (const m of GEMINI_BACKUPS.filter((x) => x !== model)) {
-        onStatus?.(`${modelLabel("gemini", used)} 目前忙碌，自動改用 ${modelLabel("gemini", m)}…`);
-        used = m; res = await go(m);
-        if (res.ok || !(BUSY.includes(res.status) || res.status === 404)) break;
-      }
-      if (res.ok && used !== model) toast(`這次改用 ${modelLabel("gemini", used)} 完成`);
-    }
-    if (!res.ok && BUSY.includes(res.status) && !noFallback) {
-      onStatus?.("所有 Gemini 型號都在忙，6 秒後再試最後一次…"); await wait(6000);
-      used = PROVIDERS.gemini.defaultModel; res = await go(used);
-    }
-    if (res.ok && (used !== model || res.retried)) onStatus?.("");
-    if (!res.ok) { const j = await res.json().catch(() => ({})); throw httpError(res.status, j?.error?.message, provider); }
-    await readSSE(res, (ev) => {
+    const onEv = (ev) => {
       if (ev.error) { const e = httpError(ev.error.code || 500, ev.error.message); throw e; }
       const c = ev.candidates?.[0];
       (c?.content?.parts || []).forEach((p) => { if (p.text && !p.thought) emit(p.text); });
       if (c?.finishReason) { finish = c.finishReason; if (finish !== "STOP") truncated = true; }
-    });
+    };
+    // 一次連線：回傳 { ok } / { res（錯誤回應）} / { timeout: "noStart" | "stall" }
+    const attempt = async (m) => {
+      begin(m); text = ""; finish = ""; truncated = false;
+      const r = await watched(signal, async (sig, tick) => {
+        const res = await go(m, sig);
+        if (!res.ok) return { res };
+        await readSSE(res, onEv, tick);
+        return { ok: true };
+      });
+      return r.timeout ? r : r.value;
+    };
+    // 型號忙碌（503/500/504）、額度暫滿（429）或回應太慢：依序改用備用型號
+    const BUSY = [429, 500, 503, 504];
+    const chain = noFallback ? [model] : [model, ...GEMINI_BACKUPS.filter((x) => x !== model)];
+    const L = (m) => modelLabel("gemini", m);
+    let r = null, used = model, slow = 0;
+    for (let i = 0; i < chain.length; i++) {
+      used = chain[i];
+      r = await attempt(used);
+      if (r.res && BUSY.includes(r.res.status) && i === 0) { say(`${L(used)} 目前忙碌，2 秒後自動重試…`); await wait(2000); r = await attempt(used); }
+      if (r.ok) break;
+      if (r.timeout) {
+        slow++;
+        // 已經寫了一大段才停住：保留已寫的內容，交給下一個型號接著寫
+        if (r.timeout === "stall" && !json && text.trim().length >= 300) {
+          const next = chain[i + 1] || used;
+          say(`${L(used)} 寫到一半停住超過 40 秒，改由 ${L(next)} 接著寫…`);
+          return { text, truncated: true, nextModel: next };
+        }
+        if (i + 1 < chain.length) {
+          say(r.timeout === "noStart" ? `${L(used)} 超過 45 秒沒有開始回應，自動改用 ${L(chain[i + 1])}…` : `${L(used)} 寫到一半停住超過 40 秒，自動改用 ${L(chain[i + 1])} 重新寫…`);
+          text = ""; P.chars = progBase; onText?.("");
+          continue;
+        }
+        break;
+      }
+      if (!(BUSY.includes(r.res.status) || r.res.status === 404) || i + 1 >= chain.length) break;
+      say(`${L(used)} 目前忙碌，自動改用 ${L(chain[i + 1])}…`);
+    }
+    if (!r.ok && r.res && BUSY.includes(r.res.status) && !noFallback) {
+      say("所有 Gemini 型號都在忙，6 秒後再試最後一次…"); await wait(6000);
+      used = PROVIDERS.gemini.defaultModel; r = await attempt(used);
+    }
+    if (r.timeout) {
+      const e = new Error(noFallback ? `${L(used)} 超過 ${r.timeout === "noStart" ? "45 秒沒有開始回應" : "40 秒停住沒有動靜"}，請稍後再試。`
+        : `Google 的 Gemini 這幾分鐘回應很慢：小幫手已經自動試過 ${slow} 個型號，都超過 45 秒沒開始回應或寫到一半停住（這是暫時的，不是你的設定有問題）。\n請等 1～2 分鐘再按一次；急著用的話，可以改用頁面上方的 Claude 免金鑰版。`);
+      e.isApi = true; throw e;
+    }
+    if (!r.ok) { const j = await r.res.json().catch(() => ({})); throw httpError(r.res.status, j?.error?.message, provider); }
+    onStatus?.(""); P.note = "";
+    if (used !== model) toast(`這次改用 ${L(used)} 完成`);
     if (!finish) truncated = true;
   } else {
     const content = [];
@@ -1950,16 +2051,23 @@ async function callLLM({ provider = cfg.provider, key = activeKey(), model = act
     content.push({ type: "text", text: prompt });
     const body = { model, max_tokens: maxTokens, stream: true, messages: [{ role: "user", content }] };
     if (temperature != null) body.temperature = temperature;
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST", signal,
-      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-      body: JSON.stringify(body) }).catch((err) => { if (err?.name === "AbortError") throw err; throw netError("claude"); });
-    if (!res.ok) { const j = await res.json().catch(() => ({})); throw httpError(res.status, j?.error?.message, provider); }
-    await readSSE(res, (ev) => {
-      if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") emit(ev.delta.text);
-      else if (ev.type === "message_delta" && ev.delta?.stop_reason) { finish = ev.delta.stop_reason; if (finish === "max_tokens") truncated = true; }
-      else if (ev.type === "error") throw httpError(529, ev.error?.message);
+    begin(model);
+    const r = await watched(signal, async (sig, tick) => {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST", signal: sig,
+        headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
+        body: JSON.stringify(body) }).catch((err) => { if (err?.name === "AbortError") throw err; throw netError("claude"); });
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw httpError(res.status, j?.error?.message, provider); }
+      await readSSE(res, (ev) => {
+        if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") emit(ev.delta.text);
+        else if (ev.type === "message_delta" && ev.delta?.stop_reason) { finish = ev.delta.stop_reason; if (finish === "max_tokens") truncated = true; }
+        else if (ev.type === "error") throw httpError(529, ev.error?.message);
+      }, tick);
     });
+    if (r.timeout) {
+      if (r.timeout === "stall" && !json && text.trim().length >= 300) return { text, truncated: true };
+      const e = new Error(`Claude 這次${r.timeout === "noStart" ? "超過 45 秒沒有開始回應" : "寫到一半停住超過 40 秒"}（伺服器暫時很忙）。請等 1～2 分鐘再試一次。`); e.isApi = true; throw e;
+    }
     if (!finish) truncated = true;
   }
   if (!text.trim()) throw new Error("模型沒有回傳內容，請再試一次或換一個型號");
@@ -2026,12 +2134,14 @@ function tabStatus(k) {
   if (running(k)) return ["run", '<i class="fa-solid fa-spinner fa-spin"></i> 產生中…'];
   return state.md[k] ? ["ok", "✓ 已完成"] : ["", "選用・未產生"];
 }
+// 分頁上的一句用途：不用點進去就知道每個功能是做什麼的
+const TAB_USE = { analysis: "找誘答與錯題原因", similar: "給學生練習・3 題", remedial: "課後補救・分三級", polya: "解題四步驟的教案", conj: "猜想再驗證的教案", editor: "自己修改排版" };
 function renderTabs() {
   const tabs = TABS.filter(([k]) => k !== "editor" || state.tab === "editor");
   $("tabs").innerHTML = tabs.map(([k, l], i) => {
     const [cls, st] = k === "editor" ? ["", "進階"] : tabStatus(k);
     const sep = k === "similar" ? '<div class="tabs-sep" aria-hidden="true"><b><i class="fa-solid fa-angles-right"></i> 選用延伸</b><span>順序不限・可同時產生</span></div>' : "";
-    return `${sep}<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}"><span class="tab-l"><i class="fa-solid ${TAB_ICONS[k]}"></i>${l}</span><span class="tab-s ${cls}">${st}</span></button>`;
+    return `${sep}<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}"><span class="tab-l"><i class="fa-solid ${TAB_ICONS[k]}"></i>${l}</span><span class="tab-u">${TAB_USE[k] || ""}</span><span class="tab-s ${cls}">${st}</span></button>`;
   }).join("");
   $("tabs").querySelectorAll(".tab").forEach((b) => (b.onclick = () => { state.tab = b.dataset.k; render(); }));
 }
@@ -2053,13 +2163,58 @@ function srcBar(k) {
   </div>`;
 }
 
-function thinking(label) {
-  return `<div class="thinking"><i></i><span>${esc(label)}</span></div><div class="row"><button class="btn small" id="stopBtn"><i class="fa-solid fa-stop"></i> 停止</button></div>`;
+function thinking(label, key) {
+  return `<div class="thinking"><i></i><span>${esc(label)}</span></div>${key ? progBox(key) : ""}<div class="row"><button class="btn small" id="stopBtn"><i class="fa-solid fa-stop"></i> 停止</button></div>`;
 }
+// ---------- 等待進度（每秒更新） ----------
+const PROG = {};
+const fmtSec = (n) => (n < 60 ? `${n} 秒` : `${Math.floor(n / 60)} 分 ${String(n % 60).padStart(2, "0")} 秒`);
+function progParts(p) {
+  const now = Date.now(), sec = (t) => Math.max(0, Math.round((now - (t || now)) / 1000));
+  const who = p.model ? modelLabel(p.prov || cfg.provider, p.model) : "AI";
+  let main, cls = "", sub = "";
+  if (p.phase === "write") {
+    main = `${who} 正在寫，已收到 <b>${(p.chars || 0).toLocaleString()}</b> 字`;
+    const idle = sec(p.last);
+    if (idle >= 12) { cls = "warn"; sub = `已經 ${idle} 秒沒有新內容` + (p.canSwitch ? "，超過 40 秒會自動換型號接著寫" : "，再等一下"); }
+    else sub = p.key === "analysis" ? "內容持續進來中，寫完就會顯示分析結果" : p.key === "more" ? "內容持續進來中，寫完會加在這一段下面" : "內容持續進來中；長的教案會寫比較久，小幫手會等它寫完";
+  } else if (p.phase === "think") {
+    main = `${who} 已連上，正在思考…`;
+    sub = `已等 ${sec(p.t0)} 秒`;
+  } else {
+    main = `正在等 ${who} 開始回應…`;
+    const w = sec(p.t0); if (w >= 20) cls = "warn";
+    sub = `已等 ${w} 秒` + (p.canSwitch ? "，45 秒內沒開始回應會自動換型號" : "");
+  }
+  return { main, sub, cls, total: fmtSec(sec(p.start)), showTotal: p.phase === "write" || sec(p.start) - sec(p.t0) > 1 };
+}
+function progBox(key) {
+  const p = PROG[key]; if (!p) return ""; p.key = key;
+  const x = progParts(p);
+  return `<div class="prog ${x.cls}" data-prog="${key}" role="status" aria-live="off">
+    <div class="prog-main"><span class="prog-dot"></span><span>${x.main}</span>${x.showTotal ? `<span class="prog-total">共 ${x.total}</span>` : ""}</div>
+    <div class="prog-sub">${esc(x.sub)}</div>${p.note ? `<div class="prog-note"><i class="fa-solid fa-shuffle"></i> ${esc(p.note)}</div>` : ""}</div>`;
+}
+function tickProg() {
+  document.querySelectorAll("[data-prog]").forEach((el) => {
+    const html = progBox(el.dataset.prog); if (!html) return;
+    const t = document.createElement("div"); t.innerHTML = html; el.replaceWith(t.firstElementChild);
+  });
+  const p = PROG.analysis, b = $("analyzeBtn");
+  if (b && state.busy === "analysis" && p) b.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 分析中…' + (p.phase === "write" ? `<span class="btn-prog">已收到 ${(p.chars || 0).toLocaleString()} 字</span>` : `<span class="btn-prog">${progParts(p).total}</span>`);
+}
+setInterval(tickProg, 1000);
 
 function analysisSections(a) {
   const out = [];
-  const add = (n, title, body, text) => out.push({ n, title, body, text: tidyMath(text) });
+  const add = (n, title, body, text) => {
+    const list = a.more?.[title] || [], i = out.length, job = state.moreJob?.a === a && state.moreJob.title === title ? state.moreJob : null;
+    const base = tidyMath(text);
+    let html = body, plain = base;
+    if (list.length || job) html += `<div class="more-list">${list.map((md, j) => `<div class="more-item"><div class="more-h"><span class="more-tag"><i class="fa-solid fa-layer-group"></i> 深入補充${list.length > 1 ? ` ${j + 1}` : ""}</span><button type="button" class="icon-btn more-del" data-moredel="${i}:${j}" title="移除這段補充" aria-label="移除深入補充 ${j + 1}"><i class="fa-regular fa-trash-can"></i></button></div><div class="md">${mdHtml(md)}</div></div>`).join("")}${job ? `<div class="more-item live"><div class="more-h"><span class="more-tag"><i class="fa-solid fa-spinner fa-spin"></i> 正在深入補充這一段…</span></div>${progBox("more")}<div class="md" id="moreLive">${mdHtml(job.text)}</div><div class="row more-live-tools"><button type="button" class="btn small" id="moreStop"><i class="fa-solid fa-stop"></i> 停止</button></div></div>` : ""}</div>`;
+    list.forEach((md, j) => (plain += `\n\n〔深入補充${list.length > 1 ? ` ${j + 1}` : ""}〕\n${mdPlain(md)}`));
+    out.push({ n, title, body: html, text: plain, baseText: base, moreCount: list.length, moreRunning: !!job });
+  };
   const I = (c) => `<i class="fa-solid ${c}"></i>`;
   const opts = a.allOptions?.length ? a.allOptions : null;
   if (a.question || a.answer) add(I("fa-circle-question"), "題目與正確答案",
@@ -2088,6 +2243,10 @@ function analysisSections(a) {
     a.diagnosticQuestions.map((q, i) => `${i + 1}. ${q.question}\n   目的：${q.purpose}`).join("\n"));
   return out;
 }
+// Markdown 轉成好讀的純文字（複製用）
+function mdPlain(md) {
+  return tidyMath(md || "").replace(/^#{1,6}\s*/gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1").replace(/^(\s*)[-*+]\s+/gm, "$1・").replace(/^>\s?/gm, "").replace(/`/g, "").replace(/^\s*\|?\s*:?-{2,}.*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+}
 const secLabel = (s) => (/^[一二三四]$/.test(s.n) ? `${s.n}、${s.title}` : s.title);
 function analysisPlain(a) {
   const dname = DEPTHS[a.depth || "standard"]?.name || "標準";
@@ -2097,7 +2256,7 @@ function analysisPlain(a) {
 function renderAnalysis() {
   const a = state.analysis;
   state.secs = [];
-  if (state.busy === "analysis") return thinking(`正在以「${DEPTHS[depth].name}」程度解題並分析，請稍候…`);
+  if (state.busy === "analysis") return thinking(`正在以「${DEPTHS[depth].name}」程度解題並分析，請稍候…`, "analysis");
   if (!a) return `<div class="empty"><div class="big"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3>還沒有分析結果</h3><p>在左側上傳題目圖片或貼上題目文字，再按「開始分析」。</p></div>`;
   const secs = state.secs = analysisSections(a);
   const stale = state.analysisStale ? `<div class="stale-warn" role="alert"><i class="fa-solid fa-triangle-exclamation"></i><div><b>這次分析沒有成功，下面是${state.isExample ? "範例" : "上一題"}的結果，不是左側目前這題。</b><span>請看左側紅框的說明，稍等一下再按「開始分析」。</span></div></div>` : "";
@@ -2120,6 +2279,7 @@ function renderAnalysis() {
         </div>
       </div>
       <div class="blk-b">${s.body}</div>
+      ${s.moreRunning ? "" : `<div class="more-row"><button type="button" class="btn small more-btn" data-more="${i}" ${state.moreJob || state.busy ? "disabled" : ""}><i class="fa-solid fa-angles-down"></i> ${s.moreCount ? `再更深入（第 ${s.moreCount + 1} 次）` : "再深入一點"}</button><span class="hint">${state.moreJob ? "請等目前的深入補充寫完" : s.moreCount ? "會接著往更深一層寫，不重複前面的內容" : "請 AI 針對這一段提供更深入、可以直接用在教學的內容"}</span></div>`}
     </section>`).join("")}
     <div class="toolbar">
       <span class="hint" style="margin-right:auto;align-self:center">接著產出：</span>
@@ -2137,8 +2297,8 @@ function renderFeature(k) {
   const f = FEATURES[k];
   const md = state.md[k];
   if (running(k)) {
-    return srcBar(k) + (md ? `<div class="md" id="mdOut">${mdHtml(md)}</div><div class="row" style="margin-top:12px"><button class="btn small" id="stopBtn"><i class="fa-solid fa-stop"></i> 停止</button><span class="hint">還在寫，可以先切到其他分頁，完成後分頁上會顯示「✓ 已完成」。</span></div>`
-              : thinking(`AI 正在撰寫${f.label}，大約需要 30–90 秒；可以先切到其他分頁，不會中斷。`));
+    return srcBar(k) + (md ? `${progBox(k)}<div class="md" id="mdOut">${mdHtml(md)}</div><div class="row" style="margin-top:12px"><button class="btn small" id="stopBtn"><i class="fa-solid fa-stop"></i> 停止</button><span class="hint">還在寫，可以先切到其他分頁，完成後分頁上會顯示「✓ 已完成」。</span></div>`
+              : thinking(`AI 正在撰寫${f.label}，大約需要 30–90 秒；可以先切到其他分頁，不會中斷。`, k));
   }
   if (!md) {
     const has = state.analysis && !state.isExample;
@@ -2205,6 +2365,12 @@ function render() {
   document.querySelector(".grid").classList.toggle("wide", state.tab === "editor");
   if (state.tab === "editor") bindEditor();
   p.querySelectorAll("[data-act=toeditor]").forEach((b) => (b.onclick = openInEditor));
+  p.querySelectorAll("[data-more]").forEach((b) => (b.onclick = () => deepen(+b.dataset.more)));
+  p.querySelectorAll("[data-moredel]").forEach((b) => (b.onclick = () => {
+    const [i, j] = b.dataset.moredel.split(":").map(Number), t = state.secs[i]?.title, l = state.analysis?.more?.[t];
+    if (!l) return; l.splice(j, 1); if (!l.length) delete state.analysis.more[t]; render(); toast("已移除這段深入補充");
+  }));
+  const ms = $("moreStop"); if (ms) ms.onclick = () => state.moreJob?.ctl.abort();
   p.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => { state.tab = b.dataset.go; render(); if (!state.md[b.dataset.go]) generate(b.dataset.go); }));
   p.querySelectorAll("[data-gen]").forEach((b) => (b.onclick = () => generate(b.dataset.gen, !!b.dataset.fresh)));
   p.querySelectorAll("[data-act=copy], [data-act=copyall]").forEach((b) => (b.onclick = copyCurrent));
@@ -2216,6 +2382,7 @@ function render() {
   const stop = $("stopBtn"); if (stop) stop.onclick = () => ((state.jobs && state.jobs[state.tab]) || state.ctl)?.abort();
   $("analyzeBtn").disabled = !!state.busy;
   $("analyzeBtn").innerHTML = state.busy === "analysis" ? '<i class="fa-solid fa-spinner fa-spin"></i> 分析中…' : '<i class="fa-solid fa-wand-magic-sparkles"></i> 開始分析';
+  if (state.busy === "analysis") tickProg();
 }
 
 // ---------- Markdown 即時預覽 ----------
@@ -2595,6 +2762,8 @@ function analysisMd(a) {
   s += `\n## 四、教學重點與建議\n\n`;
   (a.teachingSuggestions || []).forEach((t, i) => { s += `### 重點${i + 1}：${t.title}\n\n`; (t.points || []).forEach((p) => (s += `- ${p}\n`)); s += `\n`; });
   if (a.diagnosticQuestions?.length) { s += `## 課堂診斷提問\n\n`; a.diagnosticQuestions.forEach((q, i) => (s += `${i + 1}. **${q.question}**\n   - 目的：${q.purpose}\n`)); }
+  const more = Object.entries(a.more || {}).filter(([, l]) => l.length);
+  if (more.length) { s += `\n## 深入補充\n\n`; more.forEach(([t, l]) => l.forEach((md, j) => (s += `### ${t}（深入補充${l.length > 1 ? ` ${j + 1}` : ""}）\n\n${md.trim()}\n\n`))); }
   return s;
 }
 function currentMd() { return tidyMath(state.tab === "analysis" ? analysisMd(state.analysis) : state.md[state.tab]); }
@@ -2700,17 +2869,18 @@ async function analyze() {
   if (needKey(analyze)) return;
   Object.values(state.jobs || {}).forEach((c) => c.abort()); state.jobs = {};
   if (innerWidth < 860) setTimeout(() => $("tabs").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  state.moreJob?.ctl.abort();
   setStatus(""); state.md = {}; state.sim = null; state.tab = "analysis"; state.busy = "analysis";
-  state.ctl = new AbortController(); render();
+  state.ctl = new AbortController(); PROG.analysis = { start: Date.now() }; render();
   try {
-    const { text } = await callLLM({ prompt: `${ANALYSIS_TASK}\n\n${DEPTHS[depth].prompt}\n\n${inp.ctx}`, image: inp.images, json: true, temperature: 0.2, maxTokens: depth === "deep" ? 10000 : 4000, signal: state.ctl.signal });
+    const { text } = await callLLM({ prog: PROG.analysis, prompt: `${ANALYSIS_TASK}\n\n${DEPTHS[depth].prompt}\n\n${inp.ctx}`, image: inp.images, json: true, temperature: 0.2, maxTokens: depth === "deep" ? 10000 : 4000, signal: state.ctl.signal });
     const r = parseJSONLoose(text);
     if (r && r.error) setStatus("無法辨識題目：" + r.error, true);
     else if (!r || !r.abilityAssessment) setStatus("分析結果格式有誤，請按「開始分析」再試一次，或換一個型號。", true);
     else { r.depth = depth; state.analysis = r; state.isExample = false; state.lastCtx = inp; state.analysisOk = true; }
   } catch (e) { if (e?.name !== "AbortError") setStatus(errText(e), true); }
   state.analysisStale = !state.analysisOk && !!state.analysis;
-  state.busy = null; state.ctl = null; render();
+  state.busy = null; state.ctl = null; delete PROG.analysis; render();
   if (state.analysisStale) setTimeout(() => document.querySelector(".stale-warn")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
 }
 
@@ -2721,7 +2891,7 @@ async function generate(k) {
   state.jobs ||= {};
   if (state.jobs[k]) { state.tab = k; render(); return; }
   if (needKey(() => generate(k))) return;
-  setStatus(""); const ctl = state.jobs[k] = new AbortController();
+  setStatus(""); const ctl = state.jobs[k] = new AbortController(); const prog = PROG[k] = { start: Date.now() };
   state.tab = k; delete state.md[k]; if (k === "similar") state.sim = null; render();
   const show = () => { if (state.tab === k) { const o = $("mdOut"); if (o) o.innerHTML = mdHtml(state.md[k]); else render(); } else renderTabs(); };
   const a = state.analysis && !state.isExample ? state.analysis : null;
@@ -2730,19 +2900,20 @@ async function generate(k) {
   const prompt = `${FEATURES[k].prompt}\n\n請以繁體中文撰寫，直接輸出完整內容，不要開場白或結語，也不要只寫大綱。\n\n${MATH_RULE}${target}\n\n${inp.ctx}${known}`;
   try {
     if (k === "similar") {
-      const { text } = await callLLM({ prompt: `${SIMILAR_JSON}\n\n${MATH_RULE}\n\n${inp.ctx}${known}`, image: inp.images, json: true, temperature: 0.4, maxTokens: 6000, signal: ctl.signal, onStatus: () => {} });
+      const { text } = await callLLM({ prompt: `${SIMILAR_JSON}\n\n${MATH_RULE}\n\n${inp.ctx}${known}`, image: inp.images, json: true, temperature: 0.4, maxTokens: 6000, signal: ctl.signal, onStatus: () => {}, prog });
       const r = parseJSONLoose(text);
       if (!simItemsOk(r)) throw new Error("類似題的格式不完整，請按「重新產生」再試一次。");
       state.sim = r.questions; state.md.similar = simToMd(r.questions);
     } else {
-      let { text, truncated } = await callLLM({ prompt, image: inp.images, signal: ctl.signal, maxTokens: 12000, onStatus: () => {},
+      let { text, truncated, nextModel } = await callLLM({ prompt, image: inp.images, signal: ctl.signal, maxTokens: 12000, onStatus: () => {}, prog,
         onText: (t) => { state.md[k] = t; show(); } });
       // 內容沒寫完（被截斷、串流中斷或太短）就自動接著寫，最多接兩次
       for (let n = 0; n < 2 && (truncated || text.trim().length < 500); n++) {
         const base = text.replace(/\s+$/, "") + "\n";
         const more = await callLLM({ prompt: `${prompt}\n\n【你剛才已經寫了以下內容，但還沒寫完】\n${base}\n請從中斷的地方直接接著寫完剩下的所有部分，不要重複前面已寫的內容，也不要加開場白。`,
-          image: inp.images, signal: ctl.signal, maxTokens: 12000, onStatus: () => {}, onText: (t) => { state.md[k] = base + t; show(); } });
-        text = base + more.text; truncated = more.truncated;
+          image: inp.images, signal: ctl.signal, maxTokens: 12000, onStatus: () => {}, prog, progBase: base.length, ...(nextModel ? { model: nextModel } : {}),
+          onText: (t) => { state.md[k] = base + t; show(); } });
+        text = base + more.text; truncated = more.truncated; nextModel = more.nextModel || nextModel;
       }
       state.md[k] = text + (truncated ? "\n\n> 內容可能沒有寫完，可以按「重新產生」再試一次。" : "");
     }
@@ -2751,8 +2922,64 @@ async function generate(k) {
     if (e?.name !== "AbortError") { setStatus(`「${FEATURES[k].label}」：` + errText(e), true); }
     if (!state.md[k]) delete state.md[k];
   } finally {
-    delete state.jobs[k];
+    delete state.jobs[k]; delete PROG[k];
     if (state.tab === k) render(); else renderTabs();
+  }
+}
+
+// ---------- 深入補充：針對分析結果的某一段，請 AI 再往下寫 ----------
+const MORE_GUIDE = {
+  "題目與正確答案": "提供其他解法（至少兩種，含圖示或線段圖等表徵的文字描述），並說明每種解法適合哪一類學生。",
+  "解題步驟": "說明每一步背後的數學概念與「為什麼可以這樣做」，指出學生最容易卡住的步驟與原因，並給出卡住時的引導提問。",
+  "主要檢測的能力面向": "把能力拆成概念性理解、程序性技能、解題策略等層次並說明各自的表現指標；說明這個能力在前後年級的學習進程，以及如何判斷學生達到哪個層次。",
+  "先備知識與課綱對應": "為每項先備知識設計一題 1 分鐘可完成的檢核小題（附答案），並說明先備不足時的銜接教學做法。",
+  "各選項分析與誘答理由": "逐一重建選每個錯誤選項的學生「腦中的算式或想法」，說明背後的迷思概念，並提供老師可以當場追問、讓學生自己發現錯誤的問句。",
+  "誘答選項與理由": "逐一重建選每個錯誤選項的學生「腦中的算式或想法」，說明背後的迷思概念，並提供老師可以當場追問、讓學生自己發現錯誤的問句。",
+  "錯題主因": "針對每個主因：描述典型的學生作答樣貌、背後的迷思概念、一題可用來診斷的小題（附正解與誤答對照），以及對應的補救策略與教具或表徵。",
+  "教學重點與建議": "把每個重點寫成可以直接上課的活動：步驟、教師提問串（含預期學生回答）、使用的教具或表徵、大約時間，並提供給學習較慢與較快學生的差異化做法。",
+  "課堂診斷提問": "為每個提問寫出可能的學生回答（正確與常見錯誤），以及老師聽到各種回答後的下一句追問與處理方式。",
+};
+async function deepen(i) {
+  const a = state.analysis, s = state.secs?.[i];
+  if (!a || !s) return;
+  if (state.busy === "analysis") { toast("請等試題分析完成"); return; }
+  if (state.moreJob) { toast("請等目前的深入補充寫完"); return; }
+  if (needKey(() => deepen(i))) return;
+  const prev = a.more?.[s.title] || [];
+  const prompt = `你是資深的教師與教育評量專家。老師看完下面這道試題的分析後，想針對其中「${secLabel(s)}」這一段看到更深入、更具體、可以直接拿來教學使用的內容。
+請只針對這一段延伸，不要重寫整份分析，也不要重複已經寫過的內容。
+【往哪裡深入】${MORE_GUIDE[s.title] || "提供更具體的例子、學生可能的反應，以及老師可以直接使用的做法。"}
+【格式】繁體中文 Markdown，可用小標題、條列或表格，約 500～900 字；直接輸出內容，不要開場白或結語。
+
+${MATH_RULE}
+
+【題目】${a.question || "（見下方分析內容）"}
+【正確答案】${a.answer || ""}
+
+【「${secLabel(s)}」目前的內容】
+${s.baseText}${prev.length ? `
+
+【之前已經補充過的內容：不要重複，請再往更深一層、換新的角度】
+${prev.map((m, j) => `（第 ${j + 1} 次）\n${m}`).join("\n\n")}` : ""}`;
+  const job = state.moreJob = { a, title: s.title, text: "", ctl: new AbortController() };
+  PROG.more = { start: Date.now() }; setStatus(""); render();
+  setTimeout(() => $("moreLive")?.closest(".more-item")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+  const live = () => { const o = $("moreLive"); if (o) o.innerHTML = mdHtml(job.text); };
+  try {
+    let { text, truncated } = await callLLM({ prompt, signal: job.ctl.signal, maxTokens: 6000, temperature: 0.5, onStatus: () => {}, prog: PROG.more, onText: (t) => { job.text = t; live(); } });
+    if (truncated && text.trim().length > 200) {
+      const b = text.replace(/\s+$/, "") + "\n";
+      const more = await callLLM({ prompt: `${prompt}\n\n【你剛才已經寫了以下內容，但還沒寫完】\n${b}\n請從中斷的地方直接接著寫完，不要重複。`, signal: job.ctl.signal, maxTokens: 6000, onStatus: () => {}, prog: PROG.more, progBase: b.length, onText: (t) => { job.text = b + t; live(); } });
+      text = b + more.text;
+    }
+    if (!text.trim()) throw new Error("沒有收到內容，請再試一次");
+    a.more ||= {}; (a.more[s.title] ||= []).push(text.trim());
+    toast(`已加上「${s.title}」的深入補充`);
+  } catch (e) {
+    if (e?.name !== "AbortError") setStatus(`深入補充「${s.title}」：` + errText(e), true);
+  } finally {
+    state.moreJob = null; delete PROG.more;
+    if (state.tab === "analysis") render(); else renderTabs();
   }
 }
 $("analyzeBtn").onclick = analyze;
