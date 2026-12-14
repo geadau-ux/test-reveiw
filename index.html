@@ -1011,6 +1011,25 @@ dialog#videoDlg::backdrop { background: rgba(10,14,40,.7); }
 .vid-note { margin: 0; padding: 10px 18px 14px; font-size: 14px; color: var(--ink-soft); }
 #videoTitle svg, #videoTitle i { color: #e03e2d; }
 @media (max-width: 560px) { .vid-len { display: none; } }
+
+/* ===== 結果頁操作按鈕：一排平鋪＋說明 ===== */
+.actbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 10px; margin: 14px 0 16px; }
+.btn.act:not(#_):not(#__) { --a: var(--mark); --a-soft: var(--mark-soft); --a-line: var(--mark-line);
+  flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; text-align: left; padding: 10px 14px; min-height: 62px;
+  background: var(--a-soft); color: var(--a); border: 1.5px solid var(--a-line); border-radius: 14px; box-shadow: none; letter-spacing: 0; }
+.btn.act .act-l { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: inherit; white-space: nowrap; }
+.btn.act .act-l svg, .btn.act .act-l i { color: inherit; }
+.btn.act .act-n { font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.35; white-space: nowrap; }
+.btn.act:not(#_):not(#__):hover { transform: translateY(-2px); box-shadow: 0 10px 18px -12px var(--a); background: var(--a-soft); color: var(--a); border-color: var(--a); }
+.btn.act-main:not(#_):not(#__) { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: var(--glow); }
+.btn.act-main:not(#_):not(#__):hover { background: var(--accent); color: var(--on-accent); filter: brightness(1.08); }
+.btn.act-main .act-n { color: var(--on-accent); opacity: .88; }
+.btn.act-teal:not(#_):not(#__)   { --a: var(--teal);   --a-soft: var(--teal-soft);   --a-line: var(--teal-line); }
+.btn.act-orange:not(#_):not(#__) { --a: var(--orange); --a-soft: var(--orange-soft); --a-line: var(--orange-line); }
+.btn.act-green:not(#_):not(#__)  { --a: var(--green);  --a-soft: var(--green-soft);  --a-line: var(--green-line); }
+.btn.act-purple:not(#_):not(#__) { --a: var(--purple); --a-soft: var(--purple-soft); --a-line: var(--purple-line); }
+.btn.act.done:not(#_):not(#__) { --a: var(--green); --a-soft: var(--green-soft); --a-line: var(--green-line); }
+@media (max-width: 560px) { .actbar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .btn.act .act-l { font-size: 15px; } .btn.act .act-n { font-size: 12px; } .btn.act:not(#_):not(#__) { padding: 9px 11px; } }
 </style>
 </head>
 <body>
@@ -2264,12 +2283,11 @@ function renderAnalysis() {
   return stale + `
     <div class="topbar">
       <div>${state.isExample ? `<span class="sample-tag">範例</span><span class="hint">上傳你的題目後按「開始分析」，就會換成你的題目。</span>` : `<span class="depth-badge" style="margin:0">分析深度：${dname}</span>`}</div>
-      <div class="row">
-        <button class="btn small" data-act="float" title="把題目開成可拖曳、可放大的小視窗"><i class="fa-solid fa-up-right-from-square"></i> 浮動顯示題目</button>
-        <button class="btn small primary" data-act="copyall" title="複製後可直接貼到 Word、LINE 或聯絡簿"><i class="fa-regular fa-copy"></i> 複製整份分析文字</button>
-        ${moreMenu()}
-      </div>
     </div>
+    ${actBar(
+      act('data-act="copyall"', "fa-copy", "複製整份分析", "貼到 Word、LINE", "main"),
+      act('data-act="float"', "fa-up-right-from-square", "浮動顯示題目", "邊看題目邊對照", "teal"),
+      ACT_DL(), ACT_ED())}
     ${secs.map((s, i) => `<section class="blk tone-${({ "一": "blue", "二": "green", "三": "orange", "四": "purple" })[s.n] || (s.title === "題目與正確答案" ? "yellow" : "plain")}" aria-label="${esc(secLabel(s))}">
       <div class="blk-h">
         <h2 class="sec"><span class="n">${s.n}</span>${s.title}</h2>
@@ -2306,14 +2324,14 @@ function renderFeature(k) {
       <button class="btn primary" data-gen="${k}" ${has || currentInput() ? "" : ""}><i class="fa-solid fa-wand-magic-sparkles"></i> 產生${f.label}</button>
       <p class="hint" style="margin-top:10px">${currentInput() ? "會使用左側目前的題目。" : "請先在左側放入題目。"}</p></div>`;
   }
-  const regen = `<button class="btn small" data-gen="${k}" data-fresh="1"><i class="fa-solid fa-rotate-right"></i> 重新產生</button>`;
+  const regen = act(`data-gen="${k}" data-fresh="1"`, "fa-rotate-right", "重新產生", k === "similar" ? "換一組新的題目" : "整份重寫一次", "orange");
   if (k === "similar" && state.sim) {
     const tones = ["blue", "green", "orange"];
     const secs = state.secs = state.sim.map((q, i) => ({ n: String(i + 1), title: `類題 ${i + 1}`, body: simCardHtml(q), text: simPlain(q) }));
     return srcBar(k) + `<div class="topbar">
         <div class="hint">共 ${secs.length} 題。答案先收起來，方便投影給學生作答；每題都可以單獨放大或複製。</div>
-        <div class="row"><button class="btn small primary" data-act="copy" title="三題連同答案與解析一起複製"><i class="fa-regular fa-copy"></i> 複製全部類題文字</button>${regen}${moreMenu()}</div>
       </div>
+      ${actBar(act('data-act="copy"', "fa-copy", "複製全部類題", "連答案與解析一起", "main"), regen, ACT_DL(), ACT_ED())}
       ${secs.map((s, i) => `<section class="blk tone-${tones[i % 3]}" aria-label="${esc(s.title)}">
         <div class="blk-h">
           <h2 class="sec"><span class="n">${s.n}</span>${s.title}</h2>
@@ -2335,8 +2353,8 @@ function renderFeature(k) {
     });
     return srcBar(k) + `<div class="topbar">
         <div class="hint">共 ${secs.length} 份教案：${secs.map((s) => s.mins + " 分鐘版").join("、")}。每份都可以單獨放大、複製或下載。</div>
-        <div class="row"><button class="btn small primary" data-act="copy" title="兩份教案一起複製"><i class="fa-regular fa-copy"></i> 複製兩份教案文字</button>${regen}${moreMenu()}</div>
       </div>
+      ${actBar(act('data-act="copy"', "fa-copy", "複製兩份教案", "40＋20 分鐘一起", "main"), regen, ACT_DL(), ACT_ED())}
       ${secs.map((s, i) => `<section class="blk plan tone-${tones[i % 2]}" aria-label="${esc(s.title)}">
         <div class="blk-h">
           <h2 class="sec"><span class="n plan-n">${s.mins}<small>分鐘</small></span>${esc(s.title)}</h2>
@@ -2350,12 +2368,10 @@ function renderFeature(k) {
       </section>`).join("")}`;
   }
   return srcBar(k) + `<div class="md" id="mdOut">${mdHtml(md)}</div>
-    <div class="toolbar">
-      <button class="btn small ghost" data-act="zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> 放大檢視</button>
-      <button class="btn small primary" data-act="copy" title="複製後可直接貼到 Word、LINE 或聯絡簿"><i class="fa-regular fa-copy"></i> 複製全部文字</button>
-      ${regen}
-      ${moreMenu()}
-    </div>`;
+    ${actBar(
+      act('data-act="copy"', "fa-copy", "複製全部文字", "貼到 Word、LINE", "main"),
+      act('data-act="zoom"', "fa-magnifying-glass-plus", "放大檢視", "投影或細看用", "teal"),
+      regen, ACT_DL(), ACT_ED())}`;
 }
 
 function render() {
@@ -2620,6 +2636,13 @@ function simCardHtml(q) {
       <div class="sim-ans-b"><p><b>參考答案</b>　${esc(q.answer)}</p>${steps.length ? `<ol class="steps">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</div>
     </details>`;
 }
+// 結果頁的操作按鈕：全部攤在同一排，每顆下面一行小字說明用途
+function act(attrs, icon, label, note, tone) {
+  return `<button type="button" class="btn act act-${tone}" ${attrs}><span class="act-l"><i class="fa-solid ${icon}"></i>${label}</span><span class="act-n">${note}</span></button>`;
+}
+const ACT_DL = () => act('data-act="dl"', "fa-download", "下載檔案", "給 AI、筆記軟體用", "green");
+const ACT_ED = () => act('data-act="toeditor"', "fa-pen-to-square", "自己修改", "修改內容與排版", "purple");
+const actBar = (...items) => `<div class="actbar">${items.join("")}</div>`;
 function moreMenu() {
   return `<details class="more"><summary class="btn small ghost"><i class="fa-solid fa-ellipsis"></i> 更多</summary>
     <div class="more-pop">
@@ -2779,7 +2802,7 @@ async function copyText(text, btn, label) {
   }
   if (ok) {
     toast(label ? `已複製「${label}」` : "已複製");
-    if (btn) { const old = btn.innerHTML; btn.classList.add("done"); btn.innerHTML = btn.classList.contains("icon-btn") ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-check"></i> 已複製'; setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = old; }, 1500); }
+    if (btn) { const old = btn.innerHTML; btn.classList.add("done"); btn.innerHTML = btn.classList.contains("act") ? '<span class="act-l"><i class="fa-solid fa-check"></i> 已複製</span><span class="act-n">可以直接貼上了</span>' : btn.classList.contains("icon-btn") ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-check"></i> 已複製'; setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = old; }, 1500); }
   } else toast("瀏覽器不允許自動複製，請在放大檢視中選取文字後按 Ctrl+C");
   return ok;
 }
